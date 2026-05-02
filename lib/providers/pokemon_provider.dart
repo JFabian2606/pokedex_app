@@ -33,7 +33,9 @@ class PokemonProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final response = await _dio.get('pokemon?limit=10000');
+      // Limitamos a 1025 para obtener solo los Pokémon base (hasta la Gen 9)
+      // y evitar las "formas" (IDs > 10000) que causan error 404 en la ruta species.
+      final response = await _dio.get('pokemon?limit=1025');
       final List<dynamic> results = response.data['results'];
       
       _allPokemons = results.map((json) => Pokemon.fromJson(json)).toList();
